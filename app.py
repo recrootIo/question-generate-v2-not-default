@@ -11,11 +11,8 @@ from mangum import Mangum
 # source venv/bin/activate
 # uvicorn app:app --reload
 
-
-
 # client = OpenAI("")
-
-# Initialize the FastAPI app
+# nitialize the FastAPI app
 app = FastAPI()
 handler = Mangum(app)
 
@@ -428,7 +425,7 @@ Each question object must include:
 # ]
 # """
         prompt = f"""
-Prompt for Generating Non-Coding Interview Questions for Candidate Evaluation
+Prompt for Generating Non-Coding {complexity_level} level Interview Questions for Candidate Evaluation
 
 This prompt is designed to generate **non-coding theoretical interview questions** that evaluate a candidate’s real-world experience, reasoning ability, decision-making, and domain expertise.  
 The generated questions must adapt to the specified **complexity level**, **role**, **skills**, and **question types**.
@@ -440,7 +437,7 @@ The generated questions must adapt to the specified **complexity level**, **role
 Job Description:
 {job_description}
 
-- Complexity Level: {complexity_level}   # one of [Basic, Intermediate, Expert, Master]
+- Complexity Level: {complexity_level}   # one of [basic, intermediate, expert, master]
 - Experience Range: {experience_range}
 - Role or Domain: {role_domain}
 
@@ -483,9 +480,9 @@ Selected Types: {question_type}
 
 ---
 
-### 🧭 Complexity Guidelines with Examples
+### 🧭 Complexity Guidelines with Examples , there will be 4 levels and explained below ###
 
-#### 🟢 **Basic Level**
+#### 🟢 **basic Level**
 - Focus on understanding of fundamentals and direct examples.  
 - Questions test clarity, concepts, and definitions rather than application.
 
@@ -495,7 +492,7 @@ Selected Types: {question_type}
 
 ---
 
-#### 🟡 **Intermediate Level**
+#### 🟡 **intermediate Level**
 - Include small project contexts, reasoning, or real-world experience.  
 - Expect some decision-making or lessons learned.  
 - Moderate depth — not just theory but not yet architectural.
@@ -506,7 +503,7 @@ Selected Types: {question_type}
 
 ---
 
-#### 🔵 **Expert Level**
+#### 🔵 **expert Level**
 - Requires **deep architectural reasoning**, **complex trade-offs**, and **multi-step problem-solving**.  
 - Questions involve ambiguity, performance, scalability, or maintainability concerns.  
 - Must test how candidates evaluate and justify technical decisions.
@@ -518,7 +515,7 @@ Selected Types: {question_type}
 
 ---
 
-#### 🔴 **Master Level**
+#### 🔴 **master Level**
 - Focus on **strategic, executive-level decisions** — linking technology, business, and leadership.  
 - Questions require reasoning about risk, cost, governance, and innovation.  
 - Simulate enterprise-scale or cross-organizational impact.
@@ -533,11 +530,11 @@ Selected Types: {question_type}
 ### 🔍 Complexity Validation Rules (Critical)
 
 Before returning the final output, **self-evaluate** every generated question:
-- If any question sounds too simple, definitional, or operational (suitable for basic/intermediate), **discard and regenerate**.
+- If any question sounds too simple, definitional, or operational (suitable for basic/intermediate), **discard and regenerate for expert or master levels only**.
 - Only return questions that **require reasoning depth matching `{complexity_level}`**.
 - Each question must fit the candidate’s **experience level: `{experience_range}`**.
 - Every question must include at least one **real-world or scenario-based** context.
-- All the questions follow Complexity Guidelines and refer the examples
+- ************ ########### All the questions follow Complexity Guidelines and refer the examples for {complexity_level} complexity level , re-vist all the questions are following complexity guidelines do not generate other complexity level questions ########### ************
 
 
 **********************************************
@@ -571,6 +568,9 @@ Return output as a **valid JSON array** of objects, each with:
 
 ---
 
+- ************ ########### All the questions follow Complexity Guidelines and refer the examples for {complexity_level} complexity level , re-vist all the questions are following complexity guidelines do not generate other complexity level questions ########### ************
+
+
 ### ✅ Example Output
 
 ```json
@@ -582,7 +582,8 @@ Return output as a **valid JSON array** of objects, each with:
     "section": "System Architecture",
     "type": "subject_matter_expertise",
     "quesType": "case-study",
-    "programming_language": ""
+    "programming_language": "",
+    "complexity:"complexity"
   }},
   {{
     "question": "Describe a situation where you had to influence cross-team stakeholders to approve a strategic architectural change that involved risk or cost trade-offs. How did you gain alignment and ensure measurable outcomes?",
@@ -591,9 +592,13 @@ Return output as a **valid JSON array** of objects, each with:
     "section": "Leadership and Strategy",
     "type": "subject_matter_expertise",
     "quesType": "behavioural",
-    "programming_language": ""
+    "programming_language": "",
+     "complexity:"complexity"
   }}
 ]
+
+
+
 """
         return prompt
 
